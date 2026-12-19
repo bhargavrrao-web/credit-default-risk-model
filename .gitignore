@@ -1,0 +1,18 @@
+# Raw data and generated data: never commit (Kaggle licence + size)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Python / tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Secrets and trained model files
+.env
+*.pkl
+*.joblib
