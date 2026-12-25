@@ -140,3 +140,81 @@ Leakage verdict
 
 Figures: `reports/figures/shap_summary.png`, `shap_applicant_approved.png`,
 `shap_applicant_borderline.png`, `shap_applicant_declined.png`.
+
+## Phase 6: final holdout evaluation and decision
+
+**The holdout was scored exactly once** (predictions saved; later runs only re-read them).
+Final model: tuned LightGBM fitted on all 246008 training rows, raw probabilities
+(calibration did not help, see Phase 4). Holdout size: 61503 applicants,
+default rate 0.0807.
+
+### Holdout metrics
+
+| Metric | Holdout | 5-fold CV on train (mean +/- std) |
+|---|---|---|
+| ROC-AUC | 0.7699 (95% bootstrap CI 0.7630 to 0.7764) | 0.7659 +/- 0.0015 |
+| PR-AUC | 0.2654 | 0.2541 +/- 0.0057 |
+| KS | 0.4009 | 0.3970 +/- 0.0056 |
+| Brier | 0.06680 | see Phase 4 |
+| ECE | 0.00238 | see Phase 4 |
+
+### Cost-based decision
+
+**Assumption:** a missed default (approving someone who defaults) costs
+**5x** a lost good customer (rejecting someone who would have repaid).
+This ratio is an assumption, not a measured fact; it is a parameter in `src/decision.py`.
+
+- Threshold (approve if predicted default risk is below it), chosen on **training out-of-fold**
+  predictions: **0.170**. Theory for calibrated probabilities: 1/(1+5) = 0.167.
+- On the holdout at that fixed threshold: approval rate **88.7%**,
+  default rate among approved **5.55%**
+  (vs 8.07% if everyone were approved).
+- Expected cost per applicant: **0.3275** vs 0.4036 (approve everyone) and
+  0.9193 (reject everyone): 18.9% lower than the better of the two.
+
+Sensitivity to the cost assumption (threshold chosen on train for each ratio, evaluated on holdout):
+
+| missed:lost cost | threshold (from train) | approval_rate | default_rate_approved | holdout cost |
+|---|---|---|---|---|
+| 2:1 | 0.340 | 0.978 | 0.073 | 0.155 |
+| 5:1 | 0.170 | 0.887 | 0.055 | 0.327 |
+| 10:1 | 0.082 | 0.687 | 0.038 | 0.517 |
+
+### Subgroups (at the chosen threshold; AUC shown only for groups of at least 100)
+
+By gender:
+
+| group | n | default_rate | auc | approval_rate | default_rate_approved |
+|---|---|---|---|---|---|
+| F | 40561 | 0.070 | 0.761 | 0.915 | 0.052 |
+| M | 20940 | 0.102 | 0.772 | 0.833 | 0.063 |
+| XNA | 2 | 0.000 | n/a | 0.500 | 0.000 |
+
+By age band (years):
+
+| group | n | default_rate | auc | approval_rate | default_rate_approved |
+|---|---|---|---|---|---|
+| (0, 30] | 8866 | 0.113 | 0.747 | 0.789 | 0.072 |
+| (30, 40] | 16490 | 0.096 | 0.778 | 0.848 | 0.062 |
+| (40, 50] | 15282 | 0.076 | 0.767 | 0.899 | 0.052 |
+| (50, 60] | 13610 | 0.064 | 0.756 | 0.941 | 0.049 |
+| (60, 100] | 7255 | 0.050 | 0.726 | 0.972 | 0.043 |
+
+Gaps here are measured, not corrected. Gender and age are inputs to the model (see Phase 5).
+
+Limitations (please read):
+- **Cost ratio is an assumption.** 5:1 is not measured from real profit and loss. Every loan is
+  treated as the same size, but real losses depend on the amount and on interest earned.
+- **Selection bias.** The data only contains applicants who were accepted and whose outcome is
+  known. The model never saw people who were rejected, so its performance on the full applicant
+  pool is unknown (the "reject inference" problem).
+- **Random split, not out-of-time.** Train and holdout come from the same period, so this does
+  not show how the model behaves when the economy or the customer mix changes.
+- **Sensitive attributes are in the model** (gender, age). No fairness mitigation was applied;
+  the subgroup table only measures gaps and is not a legal or compliance check.
+- **Unknown input provenance.** The EXT_SOURCE scores are third-party scores whose construction is
+  undocumented here; a real system must confirm they are available at decision time.
+- **Explanations are not causes.** SHAP describes the model, not why people default.
+- **Uncertainty.** One holdout of limited size gives one estimate; see the confidence interval.
+
+Figures: `reports/figures/approval_vs_default.png`, `reports/figures/cost_vs_threshold.png`.

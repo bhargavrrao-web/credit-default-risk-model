@@ -18,3 +18,5 @@ pythonpath = ["."]
 [tool.ruff.lint.per-file-ignores]
 # Notebooks: path hack must precede imports (E402); long print lines are fine (E501)
 "notebooks/*.ipynb" = ["E402", "E501"]
+# decision.py builds a markdown report: table rows cannot be wrapped
+"src/decision.py" = ["E501"]
