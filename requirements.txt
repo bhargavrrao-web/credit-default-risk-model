@@ -10,3 +10,4 @@ pytest
 ruff
 nbformat
 ipykernel
+nbconvert

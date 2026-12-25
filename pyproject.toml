@@ -14,3 +14,7 @@ select = ["E", "F", "I", "B", "UP"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+
+[tool.ruff.lint.per-file-ignores]
+# Notebooks: path hack must precede imports (E402); long print lines are fine (E501)
+"notebooks/*.ipynb" = ["E402", "E501"]
