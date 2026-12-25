@@ -144,10 +144,26 @@ python -m src.train && python -m src.calibration && python -m src.explain && pyt
 verify the code. To score the holdout again you must delete `data/processed/holdout_predictions.csv`
 on purpose; otherwise `src.decision` re-uses the saved predictions.
 
+## Demo: Streamlit what-if page
+
+A small page where you change an applicant's inputs (external scores, income, loan, employment,
+earlier credit, and so on) and see the predicted default probability, the approve/reject decision and
+the SHAP reasons. A slider changes the cost ratio, and the threshold is recomputed from it.
+
+```bash
+python -m src.app_defaults          # once: typical values for the fields the page does not expose
+streamlit run app/streamlit_app.py  # opens http://localhost:8501
+```
+
+It needs the files created by the pipeline (`data/processed/final_model.joblib` and others), which are
+git-ignored, so it runs locally after the reproduce steps. It is a demo, not a lending tool: gender and
+age are model inputs and are shown only to expose model behaviour.
+
 ## Repository layout
 
 ```
-src/        data, features, pipeline, train, calibration, evaluate, explain, decision
+src/        data, features, pipeline, train, calibration, evaluate, explain, decision, app_defaults
+app/        streamlit_app.py (what-if demo)
 tests/      unit tests (splits, features, no-leakage checks, metrics, SHAP, decision, holdout guard)
 notebooks/  01_eda, 02_modeling, 03_explain_and_decision
 reports/    results.md (all numbers), model_card.md, figures/

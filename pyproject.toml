@@ -20,3 +20,5 @@ pythonpath = ["."]
 "notebooks/*.ipynb" = ["E402", "E501"]
 # decision.py builds a markdown report: table rows cannot be wrapped
 "src/decision.py" = ["E501"]
+# Streamlit app: path hack before imports (E402)
+"app/streamlit_app.py" = ["E402"]
