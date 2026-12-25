@@ -12,7 +12,7 @@ import pandas as pd
 from sklearn.model_selection import StratifiedKFold
 
 from src.data import ROOT, SEED, TARGET, load_bureau, load_previous_application, load_train
-from src.evaluate import mean_std, score_all
+from src.evaluate import mean_std, score_all, update_results_section
 from src.features import build_features, feature_columns
 from src.pipeline import DEFAULT_LGBM_PARAMS, build_lgbm, build_logreg
 
@@ -89,10 +89,7 @@ def results_table(results: dict[str, dict]) -> str:
 
 def write_report(results: dict[str, dict], best_params: dict, default_rate: float) -> None:
     """Write reports/results.md (numbers come straight from this run) plus raw JSON."""
-    text = f"""# Results
-
-## Phase 3: model comparison (5-fold stratified CV on the 80% training part)
-
+    text = f"""
 Mean +/- std over {N_FOLDS} folds, seed {SEED}. The holdout has NOT been used.
 Default rate in training data: {default_rate:.4f} (a random model's PR-AUC is about this).
 
@@ -110,7 +107,9 @@ Tuned LightGBM parameters:
 ```
 """
     REPORTS.mkdir(exist_ok=True)
-    (REPORTS / "results.md").write_text(text, encoding="utf-8")
+    update_results_section(
+        "Phase 3: model comparison (5-fold stratified CV on the 80% training part)", text
+    )
     (REPORTS / "cv_results.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
     Path(REPORTS / "best_params.json").write_text(json.dumps(best_params, indent=2))
 
