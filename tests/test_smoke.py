@@ -1,4 +1,5 @@
 """Smoke test: proves pytest is wired up and the project config is importable."""
+
 import src
 
 
