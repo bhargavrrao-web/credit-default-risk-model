@@ -1,13 +1,14 @@
-pandas
-numpy
-scikit-learn
-lightgbm
-shap
-matplotlib
-optuna
-joblib
-pytest
-ruff
-nbformat
-ipykernel
-nbconvert
+# Pinned to the versions this project was developed and tested with (Python 3.12.6)
+pandas==3.1.2
+numpy==2.5.5
+scikit-learn==1.10.0
+lightgbm==4.7.0
+shap==0.54.1
+matplotlib==3.11.2
+optuna==5.1.0
+joblib==1.6.0
+pytest==9.2.0
+ruff==0.17.8
+nbformat==5.11.1
+nbconvert==7.18.0
+ipykernel==7.4.0
