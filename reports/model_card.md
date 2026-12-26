@@ -36,6 +36,9 @@ expected cost per applicant of 0.3275 vs 0.4036 for approving everyone.
 
 Subgroups (holdout): approval rate is 91.5% for women and 83.3% for men; 78.9% for applicants up to
 30 and 97.2% for those over 60. AUC ranges from 0.726 (age 60+) to 0.778 (age 30-40).
+Gender (CODE_GENDER) and age (DAYS_BIRTH, plus the age-derived EMPLOYED_AGE_RATIO) are model inputs.
+The approval-rate gaps are 8.2 percentage points between women and men (91.5% vs 83.3%) and 18.4
+points between applicants over 60 and up to 30 (97.2% vs 78.9%). They are measured, not corrected.
 
 ## Risks and known weaknesses
 - **Fairness:** gender and age are inputs (gender ranks 5th in importance). Approval rates differ
