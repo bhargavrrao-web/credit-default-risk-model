@@ -146,18 +146,22 @@ on purpose; otherwise `src.decision` re-uses the saved predictions.
 
 ## Demo: Streamlit what-if page
 
-A small page where you change an applicant's inputs (external scores, income, loan, employment,
-earlier credit, and so on) and see the predicted default probability, the approve/reject decision and
-the SHAP reasons. A slider changes the cost ratio, and the threshold is recomputed from it.
+A small loan-decision desk. Change an applicant's inputs (external scores, income, loan, employment,
+credit history) and watch the verdict (approve, borderline or decline), a risk ruler that shows the
+predicted default risk against the approval limit, and a waterfall of what moved the score in
+percentage points. A slider sets the cost ratio and moves the approval limit. The waterfall is
+approximate: it converts SHAP values to probability one driver at a time, so effects depend on order.
 
 ```bash
-python -m src.app_defaults          # once: typical values for the fields the page does not expose
+python -m src.app_defaults          # once: typical values, plus example applicants from real training rows
 streamlit run app/streamlit_app.py  # opens http://localhost:8501
 ```
 
 It needs the files created by the pipeline (`data/processed/final_model.joblib` and others), which are
-git-ignored, so it runs locally after the reproduce steps. It is a demo, not a lending tool: gender and
-age are model inputs and are shown only to expose model behaviour.
+git-ignored, so it runs locally after the reproduce steps. The three example buttons use real training
+rows that are never committed. Gender and age are model inputs and sit in a collapsed, dashed
+"Sensitive inputs" group; they are shown only to expose model behaviour. Set `CREDIT_RISK_REPO_URL`
+(or add a git remote) and the footer links to the repository. Demo only, not a lending tool.
 
 ## Repository layout
 

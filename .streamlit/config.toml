@@ -1,0 +1,17 @@
+# Hide Streamlit's Deploy button and menu; keep neutral controls (colour is reserved for results)
+[client]
+toolbarMode = "minimal"
+
+[theme.dark]
+primaryColor = "#E8EDF3"
+backgroundColor = "#0F1720"
+secondaryBackgroundColor = "#17212C"
+textColor = "#E8EDF3"
+borderColor = "#2A3646"
+
+[theme.light]
+primaryColor = "#14202B"
+backgroundColor = "#F4F6F8"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#14202B"
+borderColor = "#D5DCE4"
