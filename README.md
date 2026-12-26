@@ -3,6 +3,16 @@
 Predict which loan applicants will default, turn that score into an approve/reject rule that
 minimises expected cost, and explain and audit the model honestly.
 
+**TL;DR**
+
+- Tuned LightGBM reaches 5-fold CV ROC-AUC 0.7659 vs 0.7517 for logistic regression. On the final
+  holdout, scored once, ROC-AUC is 0.7699 (95% CI 0.7630 to 0.7764).
+- With an assumed 5:1 cost ratio, the approval threshold 0.170 approves 88.7% of applicants. The
+  default rate among approved falls from 8.07% to 5.55%, and expected cost is 18.9% lower than the
+  better simple policy.
+- Gender and age are model inputs with measured approval-rate gaps, not corrected (see Subgroups and
+  Limitations).
+
 Every number below comes from a real run of the code in this repo (see `reports/results.md`).
 The final 20% holdout was scored **exactly once**.
 
@@ -151,6 +161,10 @@ credit history) and watch the verdict (approve, borderline or decline), a risk r
 predicted default risk against the approval limit, and a waterfall of what moved the score in
 percentage points. A slider sets the cost ratio and moves the approval limit. The waterfall is
 approximate: it converts SHAP values to probability one driver at a time, so effects depend on order.
+
+> TODO screenshot: verdict and risk ruler (save as `reports/figures/demo_verdict.png`, then embed here).
+>
+> TODO screenshot: waterfall of what moved the score (save as `reports/figures/demo_waterfall.png`, then embed here).
 
 ```bash
 python -m src.app_defaults          # once: typical values, plus example applicants from real training rows
